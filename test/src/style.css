@@ -1,0 +1,16 @@
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: "Inter", sans-serif;
+  background-color: #121212;
+  color: #f4f4f4;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
