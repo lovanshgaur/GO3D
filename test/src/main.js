@@ -22,7 +22,7 @@ camera.position.z = 10;
 // Mesh Position
 mesh.position.set(1, 2, 1); // position
 mesh.scale.set(2, 3, 1); // scale
-mesh.rotation.y = Math.PI / 3;
+mesh.rotation.y = Math.PI / 3; // rotation
 
 // Adding Mesh to the Scene
 scene.add(mesh);
@@ -30,20 +30,24 @@ scene.add(mesh);
 // Canvas
 const canvas = document.querySelector("#canvas");
 
-// Clock
-const clock = new THREE.Clock();
-
 // Renderer
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 
 // Rendering
 
+// Clock
+// const clock = new THREE.Clock();
+
+//Timer
+const timer = new THREE.Timer();
+
 // animataion
 function animate() {
-  const delta = clock.getElapsedTime();
-  mesh.rotation.y = delta * 0.1;
-  mesh.rotation.x = delta * 0.2;
+  timer.update();
+  const delta = timer.getDelta();
+  mesh.rotation.y += delta * 0.1;
+  mesh.rotation.x += delta;
   renderer.render(scene, camera);
 
   requestAnimationFrame(animate);
